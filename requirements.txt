@@ -1,0 +1,17 @@
+# Core (Phases 1-2). Install the CUDA build of torch/torchvision first from pytorch.org
+numpy
+pandas
+pyarrow
+pyyaml
+pillow
+opencv-python-headless
+albumentations
+scikit-learn
+scikit-image
+matplotlib
+tqdm
+pydantic>=2
+segmentation-models-pytorch
+timm
+grad-cam
+mlflow

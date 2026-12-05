@@ -1,0 +1,7 @@
+pytest
+ruff
+mypy
+pre-commit
+dvc
+pyyaml
+types-PyYAML

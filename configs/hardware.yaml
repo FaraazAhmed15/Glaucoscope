@@ -1,0 +1,19 @@
+# Profile for RTX 3050 (6 GB VRAM). Adjust after running `make gpu-check`.
+device: cuda
+amp: true
+channels_last: true
+num_workers: 4
+seed: 42
+segmentation:
+  encoder: resnet34
+  prototype_img_size: 256
+  img_size: 512
+  batch_size: 4
+  grad_accum_steps: 4      # effective batch 16
+classifier:
+  backbone: efficientnet_b0
+  img_size: 384
+  batch_size: 16
+  grad_accum_steps: 1
+ensemble:
+  members: 3               # trained sequentially

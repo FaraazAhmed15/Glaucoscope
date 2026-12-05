@@ -1,0 +1,7 @@
+# Phase 4
+fastapi
+uvicorn[standard]
+python-multipart
+streamlit
+httpx
+prometheus-client

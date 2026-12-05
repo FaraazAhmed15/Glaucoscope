@@ -1,0 +1,8 @@
+# Thresholds are tuned on VALIDATION data only (task P2.8). Leave null until then.
+thresholds:
+  prob_high: null
+  prob_low: null
+  vcdr_high: null
+  vcdr_low: null
+  uncertainty_max: null
+  ood_max: null
