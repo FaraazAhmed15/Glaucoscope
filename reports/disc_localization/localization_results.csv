@@ -1,0 +1,11 @@
+patient_id,image_path,center_x,center_y,confidence_heuristic,method
+g0001,dataset/train/images/g0001.jpg,320,883,0.1,bright_region_baseline
+g0002,dataset/train/images/g0002.jpg,345,980,0.1,bright_region_baseline
+g0003,dataset/train/images/g0003.jpg,363,927,0.1,bright_region_baseline
+g0004,dataset/train/images/g0004.jpg,367,942,0.1,bright_region_baseline
+g0005,dataset/train/images/g0005.jpg,1499,838,0.1,bright_region_baseline
+g0006,dataset/train/images/g0006.jpg,394,1076,0.1,bright_region_baseline
+g0007,dataset/train/images/g0007.jpg,347,1037,0.1,bright_region_baseline
+g0008,dataset/train/images/g0008.jpg,436,1003,0.1,bright_region_baseline
+g0009,dataset/train/images/g0009.jpg,509,1047,0.1,bright_region_baseline
+g0010,dataset/train/images/g0010.jpg,518,938,0.1,bright_region_baseline

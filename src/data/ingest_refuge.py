@@ -3,6 +3,7 @@
 import pandas as pd
 from pathlib import Path
 import hashlib
+import cv2
 
 def calculate_sha256(file_path: str) -> str:
     sha256 = hashlib.sha256()
@@ -73,3 +74,23 @@ if __name__ == "__main__":
     main()
 
 
+
+df = pd.read_parquet("data/interim/refuge_manifest.parquet")
+
+print("Dataset shape:", df.shape)
+print("\nColumns:", df.columns.tolist())
+print("\nRecords per split:")
+print(df["split"].value_counts())
+
+print("\nFirst 5 records:")
+print(df.head().to_string(index=False))
+
+for _, row in df.head(10).iterrows():
+    image_path = Path(row["image_path"])
+    mask_path = Path(row["mask_path"])
+    image = cv2.imread(str(image_path))
+
+    print(f"\nPatient: {row['patient_id']}")
+    print(f"Image exists: {image_path.exists()}")
+    print(f"Mask exists: {mask_path.exists()}")
+    print(f"Image shape: {image.shape if image is not None else None}")

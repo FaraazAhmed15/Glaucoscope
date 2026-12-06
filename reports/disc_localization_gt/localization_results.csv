@@ -1,0 +1,11 @@
+patient_id,image_path,mask_path,center_x,center_y,left,top,width,height,area,method
+g0001,dataset/train/images/g0001.jpg,dataset/train/mask/g0001.bmp,270,881,112,705,318,354,88718,ground_truth_mask
+g0002,dataset/train/images/g0002.jpg,dataset/train/mask/g0002.bmp,339,978,201,805,276,345,75225,ground_truth_mask
+g0003,dataset/train/images/g0003.jpg,dataset/train/mask/g0003.bmp,336,919,196,787,280,268,58533,ground_truth_mask
+g0004,dataset/train/images/g0004.jpg,dataset/train/mask/g0004.bmp,342,938,217,809,252,259,51142,ground_truth_mask
+g0005,dataset/train/images/g0005.jpg,dataset/train/mask/g0005.bmp,246,992,94,815,306,353,83959,ground_truth_mask
+g0006,dataset/train/images/g0006.jpg,dataset/train/mask/g0006.bmp,286,1032,141,859,290,345,78981,ground_truth_mask
+g0007,dataset/train/images/g0007.jpg,dataset/train/mask/g0007.bmp,307,1020,150,849,315,343,84767,ground_truth_mask
+g0008,dataset/train/images/g0008.jpg,dataset/train/mask/g0008.bmp,377,986,223,802,309,371,89782,ground_truth_mask
+g0009,dataset/train/images/g0009.jpg,dataset/train/mask/g0009.bmp,442,1050,304,900,279,302,66022,ground_truth_mask
+g0010,dataset/train/images/g0010.jpg,dataset/train/mask/g0010.bmp,470,939,326,782,286,314,71133,ground_truth_mask
