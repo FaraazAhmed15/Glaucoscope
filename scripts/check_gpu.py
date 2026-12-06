@@ -1,4 +1,5 @@
 """P0.6: verify the local GPU can train at the planned settings (U-Net, 512px, batch 4, AMP)."""
+
 import sys
 import time
 
@@ -64,7 +65,11 @@ def main(img_size: int = 512, batch: int = 4, steps: int = 5) -> int:
     peak = torch.cuda.max_memory_allocated() / 1024**3
     print(f"Model: {name} | img {img_size} | batch {batch} | AMP on")
     print(f"Peak VRAM: {peak:.2f} GB | avg step: {sum(times[1:]) / max(1, len(times) - 1):.2f} s")
-    print("OK: GPU training works." if peak < props.total_memory / 1024**3 else "Too close to limit.")
+    message = (
+        "OK: GPU training works." if peak < props.total_memory / 1024**3 else "Too close to limit."
+    )
+
+    print(message)
     return 0
 
 

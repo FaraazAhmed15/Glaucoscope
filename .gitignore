@@ -21,3 +21,5 @@ rag/corpus/raw/*
 *.pth
 *.onnx
 .venv-linux/
+mlflow.db
+mlruns/
