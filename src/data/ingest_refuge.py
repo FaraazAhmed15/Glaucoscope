@@ -20,8 +20,13 @@ def build_records(split: str) -> list[dict]:
     records = []
 
     for image_path in sorted(image_dir.glob("*.jpg")):
-        mask_path = mask_dir / image_path.with_suffix(".bmp").name
-
+        if split == "train":
+            mask_path = mask_dir / image_path.with_suffix(".bmp").name
+        elif split == "val":
+            mask_path = mask_dir / image_path.with_suffix(".png").name
+        else:  # test
+            mask_path = mask_dir / image_path.with_suffix(".bmp").name
+           
         records.append(
             {
                 "image_path": str(image_path),
