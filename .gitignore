@@ -20,3 +20,4 @@ rag/corpus/raw/*
 *.pt
 *.pth
 *.onnx
+.venv-linux/
