@@ -1,6 +1,17 @@
+
+# To Run python stc/data/ingest_refuge.py
 import pandas as pd
 from pathlib import Path
+import hashlib
 
+def calculate_sha256(file_path: str) -> str:
+    sha256 = hashlib.sha256()
+
+    with open(file_path, "rb") as file:
+        while chunk := file.read(8192):
+            sha256.update(chunk)
+
+    return sha256.hexdigest()
 
 def build_records(split: str) -> list[dict]:
     image_dir = Path(f"dataset/{split}/images")
@@ -16,6 +27,8 @@ def build_records(split: str) -> list[dict]:
                 "image_path": str(image_path),
                 "mask_path": str(mask_path),
                 "split": split,
+                "image_hash": calculate_sha256(str(image_path)),
+                "patient_id": image_path.stem,
             }
         )
 
@@ -28,6 +41,8 @@ def main():
     records.extend(build_records("train"))
     records.extend(build_records("val"))
     records.extend(build_records("test"))
+    records.extend(build_records("Image_Hashing"))
+    records.extend(build_records("Patient_Id"))
 
     df = pd.DataFrame(records)
 
@@ -38,8 +53,18 @@ def main():
         index=False,
     )
 
+    # Save Manifest as Parquet
+    df.to_parquet(
+        "data/interim/refuge_manifest.parquet",
+        index=False,
+    )
+
     print(f"Saved {len(df)} records")
+    print("CSV saved to data/interim/refuge_manifest.csv")
+    print("Parquet saved to data/interim/refuge_manifest.parquet")
 
 
 if __name__ == "__main__":
     main()
+
+
